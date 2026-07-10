@@ -1,0 +1,12 @@
+{
+  "name": "spectra-rpa",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Spectra web ve masaüstü otomasyon uygulaması",
+  "scripts": {
+    "test": "echo \"Bu planlama sürümünde çalıştırılabilir test bulunmuyor.\""
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
