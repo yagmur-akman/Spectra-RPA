@@ -1,35 +1,24 @@
 # Changelog
 
-## 0.1.1 - Registry hotfix
+## v1.0.0 — Stable Beta
 
-- `package-lock.json` içindeki geliştirme ortamına özel npm adresleri kaldırıldı.
-- Public npm registry için proje `.npmrc` dosyası eklendi.
-- Windows temiz kurulum adımları `docs/INSTALL_FIX.md` dosyasına eklendi.
+- Added Graphite Studio as the new default visual system.
+- Added optional Warm Studio theme and persistent theme selection.
+- Added first-run onboarding with Demo, Recorder and Library entry points.
+- Added exportable diagnostics reports and system-health checks.
+- Added renderer recovery and process-level error guards.
+- Unified Desktop and Recorder extension presentation for the beta release.
+- Added v1 stable-beta tests and release documentation.
+- Preserved Packaging, Backup, Retention, Debugger, Workflow and Locator Intelligence features.
 
-# Değişiklik Geçmişi
+## v0.9.0 — Packaging & Production Readiness
 
-## 0.1.0-runner — 2026-07-10
+- Added NSIS installer and portable targets.
+- Added persistent settings, backups and artifact retention.
+- Added production/development data-path separation.
+- Added release preparation and extension release folder.
 
-### Eklendi
+## v0.8.0 — Recorder & Locator Intelligence
 
-- İlk çalışan Spectra CLI Runner
-- JSON makro şema doğrulaması
-- `open`, `click`, `type`, `wait` komutları
-- CSS, XPath, text, role, test id, label ve placeholder locator desteği
-- Makro ve ortam değişkeni çözümleme
-- Timeout, retry ve `continueOnError`
-- Hata anında PNG ekran görüntüsü
-- JSON çalışma raporu
-- Chrome, Edge, Chromium ve özel executable yolu desteği
-- İnternetsiz yerel demo sayfası
-- Başarılı ve başarısız entegrasyon testleri
-- Komut referansı
-
-## 0.0.1-planning — 2026-07-10
-
-### Eklendi
-
-- Proje iskeleti
-- Mimari taslak
-- Geliştirme yol haritası
-- ZIP tabanlı sürüm ve test süreci
+- Added confidence-ranked locators, fingerprints and self-healing.
+- Added iframe and popup/new-tab support.

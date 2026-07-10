@@ -14,7 +14,7 @@ interface CliOptions {
 
 function printHelp(): void {
   console.log(`
-Spectra Runner v0.1.0
+Spectra Runner v0.4.0
 
 Kullanım:
   npm run run -- <makro.json> [seçenekler]

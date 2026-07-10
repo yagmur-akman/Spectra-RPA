@@ -1,0 +1,29 @@
+{
+  "name": "Workflow Finalizer",
+  "version": "0.4.0",
+  "commands": [
+    {
+      "id": "write-status",
+      "command": "click",
+      "target": "css=#status",
+      "continueOnError": true
+    },
+    {
+      "id": "set-result-html",
+      "command": "store",
+      "target": "finalMessage",
+      "value": "Workflow complete: ${status}"
+    },
+    {
+      "id": "inject-result",
+      "command": "type",
+      "target": "css=#name",
+      "value": "${finalMessage}"
+    },
+    {
+      "id": "append-final-result",
+      "command": "click",
+      "target": "css=#append"
+    }
+  ]
+}

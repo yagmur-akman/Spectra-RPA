@@ -1,0 +1,290 @@
+{
+  "name": "Yeni Spectra Makrosu",
+  "version": "1.0",
+  "createdAt": "2026-07-10T21:03:41.505Z",
+  "source": "Spectra Recorder v0.5.0",
+  "variables": {
+    "PASSWORD": ""
+  },
+  "settings": {
+    "headless": false,
+    "slowMo": 200,
+    "defaultTimeout": 10000,
+    "screenshotOnError": true,
+    "closeBrowser": true,
+    "browserChannel": "chrome"
+  },
+  "commands": [
+    {
+      "id": "001-open",
+      "command": "open",
+      "target": "http://127.0.0.1:4173/",
+      "value": "",
+      "description": "Kayıt başlangıç sayfası"
+    },
+    {
+      "id": "002-type",
+      "command": "type",
+      "target": {
+        "fallbacks": [
+          {
+            "strategy": "css",
+            "value": "#full-name"
+          },
+          {
+            "exact": true,
+            "strategy": "label",
+            "value": "Ad soyad"
+          },
+          {
+            "exact": true,
+            "strategy": "placeholder",
+            "value": "Yağmur Akman"
+          },
+          {
+            "strategy": "css",
+            "value": "input[name=\"fullName\"]"
+          },
+          {
+            "exact": true,
+            "name": "Ad soyad",
+            "role": "textbox",
+            "strategy": "role"
+          }
+        ],
+        "strategy": "testId",
+        "value": "full-name-input"
+      },
+      "value": "",
+      "retry": 1,
+      "description": "input: \"Ad soyad\""
+    },
+    {
+      "id": "003-select",
+      "command": "select",
+      "target": {
+        "fallbacks": [
+          {
+            "strategy": "css",
+            "value": "#city"
+          },
+          {
+            "exact": true,
+            "strategy": "label",
+            "value": "Şehir Seçin Budva Podgorica Tivat"
+          },
+          {
+            "strategy": "css",
+            "value": "select[name=\"city\"]"
+          },
+          {
+            "exact": true,
+            "name": "Şehir Seçin Budva Podgorica Tivat",
+            "role": "combobox",
+            "strategy": "role"
+          },
+          {
+            "strategy": "xpath",
+            "value": "//*[@id='city']"
+          }
+        ],
+        "strategy": "css",
+        "value": "[data-qa=\"city-select\"]"
+      },
+      "value": "podgorica",
+      "retry": 1,
+      "description": "select: \"Şehir Seçin Budva Podgorica Tivat\""
+    },
+    {
+      "id": "004-type",
+      "command": "type",
+      "target": {
+        "fallbacks": [
+          {
+            "strategy": "css",
+            "value": "#full-name"
+          },
+          {
+            "exact": true,
+            "strategy": "label",
+            "value": "Ad soyad"
+          },
+          {
+            "exact": true,
+            "strategy": "placeholder",
+            "value": "Yağmur Akman"
+          },
+          {
+            "strategy": "css",
+            "value": "input[name=\"fullName\"]"
+          },
+          {
+            "exact": true,
+            "name": "Ad soyad",
+            "role": "textbox",
+            "strategy": "role"
+          }
+        ],
+        "strategy": "testId",
+        "value": "full-name-input"
+      },
+      "value": "tresttttt",
+      "retry": 1,
+      "description": "input: \"Ad soyad\""
+    },
+    {
+      "id": "005-type",
+      "command": "type",
+      "target": {
+        "fallbacks": [
+          {
+            "exact": true,
+            "strategy": "label",
+            "value": "Test şifresi"
+          },
+          {
+            "exact": true,
+            "strategy": "placeholder",
+            "value": "JSON'a gerçek değer yazılmaz"
+          },
+          {
+            "strategy": "css",
+            "value": "input[name=\"password\"]"
+          },
+          {
+            "exact": true,
+            "name": "Test şifresi",
+            "role": "textbox",
+            "strategy": "role"
+          },
+          {
+            "strategy": "xpath",
+            "value": "//*[@id='password']"
+          }
+        ],
+        "strategy": "css",
+        "value": "#password"
+      },
+      "value": "${PASSWORD}",
+      "retry": 1,
+      "description": "input: \"Test şifresi\""
+    },
+    {
+      "id": "006-click",
+      "command": "click",
+      "target": {
+        "fallbacks": [
+          {
+            "exact": true,
+            "name": "Kaydet",
+            "role": "button",
+            "strategy": "role"
+          },
+          {
+            "exact": true,
+            "strategy": "text",
+            "value": "Kaydet"
+          },
+          {
+            "strategy": "css",
+            "value": "button"
+          },
+          {
+            "strategy": "xpath",
+            "value": "/html[1]/body[1]/main[1]/form[1]/button[1]"
+          }
+        ],
+        "strategy": "testId",
+        "value": "save-form"
+      },
+      "value": "",
+      "retry": 1,
+      "description": "button: \"Kaydet\""
+    },
+    {
+      "id": "007-select",
+      "command": "select",
+      "target": {
+        "fallbacks": [
+          {
+            "strategy": "css",
+            "value": "#city"
+          },
+          {
+            "exact": true,
+            "strategy": "label",
+            "value": "Şehir Seçin Budva Podgorica Tivat"
+          },
+          {
+            "strategy": "css",
+            "value": "select[name=\"city\"]"
+          },
+          {
+            "exact": true,
+            "name": "Şehir Seçin Budva Podgorica Tivat",
+            "role": "combobox",
+            "strategy": "role"
+          },
+          {
+            "strategy": "xpath",
+            "value": "//*[@id='city']"
+          }
+        ],
+        "strategy": "css",
+        "value": "[data-qa=\"city-select\"]"
+      },
+      "value": "",
+      "retry": 1,
+      "description": "select: \"Şehir Seçin Budva Podgorica Tivat\""
+    },
+    {
+      "id": "008-click",
+      "command": "click",
+      "target": {
+        "fallbacks": [
+          {
+            "strategy": "xpath",
+            "value": "//*[@id='demo-form']"
+          }
+        ],
+        "strategy": "css",
+        "value": "#demo-form"
+      },
+      "value": "",
+      "retry": 1,
+      "description": "form: \"Ad soyad Şehir Seçin Budva Podgorica Tivat Test şifresi Kayd\""
+    },
+    {
+      "id": "009-click",
+      "command": "click",
+      "target": {
+        "fallbacks": [
+          {
+            "exact": true,
+            "name": "Kaydet",
+            "role": "button",
+            "strategy": "role"
+          },
+          {
+            "exact": true,
+            "strategy": "text",
+            "value": "Kaydet"
+          },
+          {
+            "strategy": "css",
+            "value": "button"
+          },
+          {
+            "strategy": "xpath",
+            "value": "/html[1]/body[1]/main[1]/form[1]/button[1]"
+          }
+        ],
+        "strategy": "testId",
+        "value": "save-form"
+      },
+      "value": "",
+      "retry": 1,
+      "description": "button: \"Kaydet\""
+    }
+  ]
+}

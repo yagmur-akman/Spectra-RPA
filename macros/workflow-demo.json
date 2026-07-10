@@ -1,0 +1,131 @@
+{
+  "name": "Spectra Workflow Demo",
+  "version": "0.4.0",
+  "createdAt": "2026-07-10T00:00:00.000Z",
+  "source": "spectra-desktop",
+  "variables": {
+    "targetCount": 3,
+    "counter": "0",
+    "customerName": "Yağmur",
+    "status": "pending"
+  },
+  "settings": {
+    "headless": false,
+    "slowMo": 180,
+    "defaultTimeout": 10000,
+    "screenshotOnError": true,
+    "closeBrowser": true,
+    "browserChannel": "chrome"
+  },
+  "commands": [
+    {
+      "id": "open-workflow-demo",
+      "command": "open",
+      "target": "about:blank",
+      "value": "<!doctype html><html lang='tr'><head><meta charset='utf-8'><title>Spectra Workflow Demo</title><style>body{font-family:Arial,sans-serif;background:#090d18;color:#eef2ff;display:grid;place-items:center;min-height:100vh;margin:0}.card{width:520px;padding:32px;border:1px solid #303b5b;border-radius:18px;background:#12182a;box-shadow:0 20px 60px #0008}h1{margin-top:0}button,input{font:inherit;border-radius:9px;padding:11px 14px}button{border:0;background:#7a5cff;color:#fff;cursor:pointer}input{border:1px solid #3b4667;background:#0b1020;color:#fff}.row{display:flex;gap:10px;align-items:center;margin:14px 0}.pill{padding:7px 10px;border-radius:999px;background:#202a44}#history{color:#76e5d8}</style></head><body><main class='card'><h1>Spectra Workflow Engine</h1><p>Counter: <strong id='counter'>0</strong></p><div class='row'><button id='increment' onclick=\"const n=Number(document.querySelector('#counter').textContent)+1;document.querySelector('#counter').textContent=String(n)\">Counter +1</button><span id='status' class='pill'>pending</span></div><label>İsim <input id='name' value=''></label><p id='history'></p><button id='append' onclick=\"document.querySelector('#history').textContent += (document.querySelector('#history').textContent?' · ':'') + document.querySelector('#name').value\">Listeye ekle</button></main></body></html>"
+    },
+    {
+      "id": "read-counter",
+      "command": "storeText",
+      "target": "css=#counter",
+      "variable": "counter"
+    },
+    {
+      "id": "count-until-target",
+      "command": "while",
+      "condition": {
+        "left": "${counter}",
+        "operator": "lessThan",
+        "right": "${targetCount}"
+      },
+      "maxIterations": 10
+    },
+    {
+      "id": "increment-counter",
+      "command": "click",
+      "target": "css=#increment"
+    },
+    {
+      "id": "refresh-counter",
+      "command": "storeText",
+      "target": "css=#counter",
+      "variable": "counter"
+    },
+    {
+      "id": "counter-loop-end",
+      "command": "endWhile"
+    },
+    {
+      "id": "check-counter",
+      "command": "if",
+      "condition": {
+        "left": "${counter}",
+        "operator": "equals",
+        "right": "${targetCount}"
+      }
+    },
+    {
+      "id": "store-success",
+      "command": "store",
+      "target": "status",
+      "value": "ready"
+    },
+    {
+      "id": "counter-else",
+      "command": "else"
+    },
+    {
+      "id": "store-failure",
+      "command": "store",
+      "target": "status",
+      "value": "failed"
+    },
+    {
+      "id": "counter-if-end",
+      "command": "endIf"
+    },
+    {
+      "id": "repeat-names",
+      "command": "times",
+      "value": "2",
+      "variable": "LOOP_INDEX"
+    },
+    {
+      "id": "type-name",
+      "command": "type",
+      "target": "css=#name",
+      "value": "${customerName}-${LOOP_INDEX}"
+    },
+    {
+      "id": "read-name-value",
+      "command": "storeValue",
+      "target": "css=#name",
+      "variable": "lastTypedName"
+    },
+    {
+      "id": "append-name",
+      "command": "click",
+      "target": "css=#append"
+    },
+    {
+      "id": "repeat-names-end",
+      "command": "endTimes"
+    },
+    {
+      "id": "run-finalizer",
+      "command": "runMacro",
+      "target": "subflows/finalize.json"
+    },
+    {
+      "id": "wait-final-result",
+      "command": "wait",
+      "target": "text=Workflow complete: ready",
+      "value": "visible"
+    },
+    {
+      "id": "pause-before-close",
+      "command": "wait",
+      "value": "1500"
+    }
+  ]
+}

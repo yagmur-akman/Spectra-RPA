@@ -1,0 +1,14 @@
+{
+  "product": "Spectra",
+  "version": "1.0.0",
+  "generatedAt": "2026-07-10T22:42:16.465Z",
+  "outputs": {
+    "installer": "release/installer",
+    "portable": "release/portable",
+    "extension": "release\\extension\\Spectra-Recorder-v1.0.0"
+  },
+  "commands": {
+    "installer": "npm run release:win:installer",
+    "portable": "npm run release:win:portable"
+  }
+}

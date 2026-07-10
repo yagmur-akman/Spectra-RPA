@@ -1,0 +1,44 @@
+#spectra-recorder-highlight {
+  position: fixed !important;
+  display: none !important;
+  box-sizing: border-box !important;
+  pointer-events: none !important;
+  z-index: 2147483646 !important;
+  border: 2px solid #a95852 !important;
+  border-radius: 6px !important;
+  background: rgba(128, 0, 0, 0.08) !important;
+  box-shadow: 0 0 0 3px rgba(224, 214, 184, 0.16), 0 9px 30px rgba(40, 10, 8, 0.24) !important;
+  transition: left 60ms linear, top 60ms linear, width 60ms linear, height 60ms linear !important;
+}
+#spectra-recorder-highlight.spectra-visible { display: block !important; }
+#spectra-recorder-badge {
+  position: fixed !important;
+  top: 14px !important;
+  right: 14px !important;
+  display: none !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 9px 12px !important;
+  pointer-events: none !important;
+  z-index: 2147483647 !important;
+  color: #f7ece6 !important;
+  background: linear-gradient(135deg, rgba(99,58,44,.97), rgba(66,29,25,.97)) !important;
+  border: 1px solid rgba(224,214,184,.20) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 12px 34px rgba(30, 5, 4, 0.30) !important;
+  font: 700 11px/1.1 Bahnschrift, "Segoe UI Variable Text", "Segoe UI", sans-serif !important;
+  letter-spacing: .07em !important;
+}
+#spectra-recorder-badge.spectra-visible { display: flex !important; }
+#spectra-recorder-badge span {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: #d76e6e !important;
+  box-shadow: 0 0 0 4px rgba(215,110,110,.15) !important;
+  animation: spectra-recorder-pulse 1.35s ease-in-out infinite !important;
+}
+@keyframes spectra-recorder-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .55; transform: scale(.82); }
+}

@@ -110,3 +110,34 @@ test("başarısız komutta ekran görüntüsü ve rapor üretir", async () => {
   assert.ok(existsSync(failedCommand.screenshotPath));
   assert.ok(existsSync(result.reportPath));
 });
+
+test("aktif makroyu AbortSignal ile durdurur ve rapor üretir", async () => {
+  const fixtureHtml = await getFixtureHtml();
+  const abortController = new AbortController();
+  const macro: SpectraMacro = {
+    name: "Runner Stop Test",
+    version: "0.2.0",
+    commands: [
+      {
+        id: "open",
+        command: "open",
+        target: "about:blank",
+        value: fixtureHtml
+      },
+      {
+        id: "long-wait",
+        command: "wait",
+        value: "10000"
+      }
+    ]
+  };
+
+  setTimeout(() => abortController.abort(), 250).unref();
+  const result = await runMacro(macro, {
+    ...browserOverrides(),
+    signal: abortController.signal
+  });
+
+  assert.equal(result.status, "stopped");
+  assert.ok(existsSync(result.reportPath));
+});

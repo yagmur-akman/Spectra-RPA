@@ -1,0 +1,13 @@
+{
+  "browserChannel": "chrome",
+  "slowMo": 180,
+  "defaultTimeout": 10000,
+  "headless": false,
+  "debugEnabled": true,
+  "autoCleanup": true,
+  "retentionDays": 30,
+  "maxRunReports": 100,
+  "maxScreenshots": 250,
+  "theme": "graphite",
+  "onboardingComplete": true
+}

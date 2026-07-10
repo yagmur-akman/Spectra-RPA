@@ -1,27 +1,92 @@
 {
   "name": "spectra-rpa",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Spectra JSON tabanlı web otomasyon çalıştırıcısı",
+  "main": "dist/apps/desktop/src/main.js",
+  "description": "Spectra RPA stable beta: Desktop Studio, intelligent Recorder, self-healing locators, Workflow Engine and Playwright Runner",
   "scripts": {
     "build": "tsc --project tsconfig.json",
     "typecheck": "tsc --project tsconfig.json --noEmit",
     "run": "tsx apps/runner/src/cli.ts",
     "start": "node dist/apps/runner/src/cli.js",
     "demo": "tsx scripts/demo.ts",
-    "test": "node --import tsx --test tests/*.test.ts",
-    "install:browser": "playwright install chromium"
+    "desktop": "npm run build && electron dist/apps/desktop/src/main.js",
+    "desktop:build": "tsc --project tsconfig.json",
+    "test": "tsx scripts/run-tests.ts",
+    "install:browser": "playwright install chromium",
+    "recorder:demo": "tsx scripts/recorder-demo.ts",
+    "workflow:demo": "tsx scripts/workflow-demo.ts",
+    "intelligence:demo": "tsx scripts/intelligence-demo.ts",
+    "release:prepare": "tsx scripts/prepare-release.ts",
+    "release:win:installer": "npm run release:prepare && npm run build && electron-builder --win nsis --x64 --config.directories.output=release/installer",
+    "release:win:portable": "npm run release:prepare && npm run build && electron-builder --win portable --x64 --config.directories.output=release/portable",
+    "release:win": "npm run release:win:installer && npm run release:win:portable",
+    "pack:dir": "npm run release:prepare && npm run build && electron-builder --dir --config.directories.output=release/unpacked",
+    "beta:verify": "npm run typecheck && npm test"
   },
   "dependencies": {
     "playwright": "^1.53.2"
   },
   "devDependencies": {
     "@types/node": "^22.15.30",
+    "electron": "43.1.0",
     "tsx": "^4.20.3",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "electron-builder": "26.15.3"
   },
   "engines": {
     "node": ">=20"
+  },
+  "author": "Spectra Project",
+  "build": {
+    "appId": "com.spectra.rpa",
+    "productName": "Spectra",
+    "executableName": "Spectra",
+    "asar": true,
+    "compression": "normal",
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "apps/desktop/renderer/**/*",
+      "apps/desktop/assets/**/*",
+      "apps/desktop/preload.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "apps/recorder-extension",
+        "to": "recorder-extension"
+      },
+      {
+        "from": "macros",
+        "to": "seed-macros",
+        "filter": [
+          "**/*.json"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "artifactName": "Spectra-${version}-Setup.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Spectra",
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "Spectra-${version}-Portable.${ext}"
+    }
   }
 }

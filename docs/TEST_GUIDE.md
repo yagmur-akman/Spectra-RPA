@@ -1,93 +1,55 @@
-# Spectra v0.1.0 Test Rehberi
+# Spectra v0.2.0 Windows Test Rehberi
 
-Bu sürümü Windows ve VS Code üzerinde aşağıdaki sırayla test edin.
-
-## 1. Projeyi açın
-
-ZIP dosyasını ayrı bir klasöre çıkarın ve VS Code ile `spectra-v0.1.0-runner` klasörünü açın.
-
-Terminalin doğru klasörde olduğunu kontrol edin:
+## 1. Temiz kurulum
 
 ```powershell
-Get-Location
-```
-
-## 2. Bağımlılıkları kurun
-
-```powershell
+Remove-Item -Recurse -Force node_modules -ErrorAction SilentlyContinue
 npm install
 ```
 
-## 3. Tip kontrolü
+## 2. Kod kontrolleri
 
 ```powershell
 npm run typecheck
-```
-
-Beklenen sonuç: TypeScript hatası olmadan komut tamamlanır.
-
-## 4. Otomatik testler
-
-```powershell
 npm test
 ```
 
-Beklenen sonuç:
+Beklenen sonuç: `pass 4`, `fail 0`.
 
-```text
-# pass 2
-# fail 0
+## 3. Masaüstü uygulaması
+
+```powershell
+npm run desktop
 ```
 
-Chrome bulunamazsa önce şunu çalıştırın:
+Uygulama açılınca demo makrosu otomatik görünmelidir.
+
+## 4. Başarılı akış
+
+- Tarayıcı kanalı: Google Chrome
+- Headless: kapalı
+- Slow motion: 250 ms
+- Makroyu çalıştır
+
+Beklenen: Chrome açılır, demo tamamlanır, canlı log akar ve sonuç başarılı olur.
+
+## 5. Durdurma akışı
+
+- Makroyu yeniden çalıştırın.
+- Tarayıcı açıkken Durdur'a basın.
+
+Beklenen: uygulama donmaz, tarayıcı kapanır, durum Durduruldu olur ve rapor üretilir.
+
+## 6. Artifact butonları
+
+Sol menüdeki `Rapor klasörü` ve `Ekran görüntüleri` butonları doğru Windows klasörlerini açmalıdır.
+
+## Sorun giderme
+
+Chrome bulunamazsa:
 
 ```powershell
 npm run install:browser
 ```
 
-Ardından tekrar:
-
-```powershell
-npm test
-```
-
-## 5. Görsel demo
-
-```powershell
-npm run demo
-```
-
-Beklenen davranış:
-
-1. Chrome veya Chromium açılır.
-2. `Spectra Runner Demo` sayfası görünür.
-3. Input alanına `Spectra` yazılır.
-4. `Makroyu tamamla` butonuna tıklanır.
-5. `Automation complete: Spectra` sonucu görünür.
-6. Yaklaşık 1,5 saniye sonra tarayıcı kapanır.
-
-## 6. Raporu kontrol edin
-
-Demo sonrasında aşağıdaki klasörü açın:
-
-```text
-artifacts/runs
-```
-
-Bir JSON raporu oluşmalıdır. Komutların tamamının durumu `success` olmalıdır.
-
-## 7. Hata ekran görüntüsünü kontrol edin
-
-`npm test` kasıtlı bir hata senaryosu da çalıştırır. Aşağıdaki klasörde PNG bulunmalıdır:
-
-```text
-artifacts/test-runs/screenshots
-```
-
-## Sorun bildirirken gönderilecekler
-
-- Terminaldeki hata metninin tamamı
-- `node -v` çıktısı
-- `npm -v` çıktısı
-- Oluştuysa ilgili `artifacts/runs/*.json` raporu
-- Oluştuysa hata ekran görüntüsü
+Sonra uygulamada Playwright Chromium seçin.

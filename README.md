@@ -1,182 +1,110 @@
-# Spectra
+# Spectra v1.0.0 — Stable Beta
 
-> **Kurulum düzeltmesi:** Bu paket public npm registry kullanır. Önceki v0.1.0 paketindeki dahili registry bağlantısı kaldırılmıştır. Ayrıntılar: `docs/INSTALL_FIX.md`.
+Spectra; Chrome işlemlerini kaydeden, dayanıklı JSON workflow'lara dönüştüren ve Playwright tabanlı masaüstü Runner ile çalıştıran bağımsız bir RPA stüdyosudur.
 
+## v1.0.0 ile gelenler
 
-Spectra, web işlemlerini JSON tabanlı makrolarla çalıştırmak için geliştirilen bağımsız bir RPA otomasyon uygulamasıdır.
+- Yeni **Graphite Studio** arayüzü: nötr koyu yüzeyler ve kontrollü bordo vurgu
+- İsteğe bağlı **Warm Studio** tema seçeneği
+- İlk açılış onboarding ekranı
+- Demo, Recorder ve Macro Library için hızlı başlangıç seçenekleri
+- Kalıcı tema ve onboarding ayarları
+- Tek tık JSON tanılama raporu
+- Bridge, Recorder, makro ve artifact klasörü sağlık kontrolleri
+- Renderer beklenmedik şekilde kapanırsa güvenli yeniden yükleme
+- Main process için uncaught exception / rejection koruması
+- Desktop ve Recorder extension için uyumlu v1 görsel dili
+- Installer, portable build, backup, retention ve release araçlarının korunması
+- Runner, Workflow Engine, Debugger, Recorder Bridge ve Locator Intelligence regresyonları
 
-Bu paket **v0.1.1 Runner** sürümüdür. Henüz masaüstü arayüzü veya tarayıcı kaydedicisi içermez; ilk çalışan otomasyon motorunu içerir.
+## Kurulum / güncelleme
 
-## Bu sürümde çalışan özellikler
+ZIP içeriğini mevcut `Spectra-RPA` klasörünün üzerine çıkarın. Ardından:
 
-- JSON makro doğrulama
-- Playwright ile Chrome veya Chromium başlatma
-- `open`, `click`, `type`, `wait` komutları
-- CSS, XPath, text, test id, label, placeholder ve role locator desteği
-- `${variable}` değişken çözümleme
-- `${ENV:VARIABLE_NAME}` ortam değişkeni çözümleme
-- Komut bazlı timeout
-- Retry desteği
-- `continueOnError` desteği
-- Hata anında ekran görüntüsü
-- Her çalıştırma için JSON raporu
-- İnternetsiz çalışan yerel demo
-- Başarılı ve başarısız senaryolar için otomatik testler
-
-## Gereksinimler
-
-- Windows 10 veya Windows 11
-- Node.js 20 veya üzeri
-- npm
-- Google Chrome, Microsoft Edge veya Playwright Chromium
-
-Node sürümünü kontrol edin:
-
-```bash
-node -v
-npm -v
-```
-
-## Kurulum
-
-VS Code terminalinde proje klasörünün kökünde çalıştırın:
-
-```bash
+```powershell
+Remove-Item -Recurse -Force node_modules -ErrorAction SilentlyContinue
 npm install
+npm run typecheck
+npm test
+npm run desktop
 ```
 
-Bilgisayarınızda Google Chrome varsa çoğu durumda ek tarayıcı kurulumu gerekmez. Chrome bulunamazsa Playwright Chromium kurun:
+Playwright Chromium eksikse:
 
-```bash
+```powershell
 npm run install:browser
-```
-
-## İlk test
-
-Yerel test sayfasını açıp tüm ilk sürüm komutlarını çalıştırır:
-
-```bash
-npm run demo
-```
-
-Beklenen akış:
-
-1. Tarayıcı açılır.
-2. Spectra demo sayfası yüklenir.
-3. Input alanına `Spectra` yazılır.
-4. Butona tıklanır.
-5. Sonuç metni görünür.
-6. Tarayıcı kapanır.
-7. `artifacts/runs` altında JSON raporu oluşur.
-
-## Otomatik testler
-
-```bash
 npm test
 ```
 
-Testler hem başarılı bir makroyu hem de kasıtlı olarak başarısız olan bir komutta ekran görüntüsü oluşturulmasını doğrular.
+## İlk açılış
 
-## Kendi makronuzu çalıştırma
+Spectra ilk açılışta üç seçenek sunar:
 
-```bash
-npm run run -- macros/example-com.json
-```
+- **Demo ile başla:** Workflow, debugger ve Runner akışını yükler.
+- **Recorder kurulumu:** Extension kurulum ekranını açar.
+- **Kütüphaneyi aç:** Örnek ve kaydedilmiş makroları listeler.
 
-Tarayıcıyı görünmeden çalıştırmak için:
+Onboarding tamamlandı bilgisi `storage/settings.json` içinde saklanır.
 
-```bash
-npm run run -- macros/example-com.json --headless
-```
+## Tema
 
-Microsoft Edge kullanmak için:
+`Ayarlar & Yedekleme → Arayüz teması` bölümünde:
 
-```bash
-npm run run -- macros/example-com.json --browser msedge
-```
+- **Graphite Studio:** Varsayılan, nötr ve profesyonel koyu tema
+- **Warm Studio:** Bordo/kahve ağırlıklı alternatif tema
 
-Özel tarayıcı yolu kullanmak için:
+## Tanılama raporu
 
-```bash
-npm run run -- macros/example-com.json --executable "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
-```
+`Ayarlar & Yedekleme → Tanılama ve destek` alanındaki buton şu bilgileri JSON olarak kaydeder:
 
-Tüm CLI seçenekleri:
+- Spectra sürümü ve çalışma modu
+- Platform ve mimari
+- Desktop/Extension bridge durumu
+- Makro ve son çalışma sayıları
+- Veri, Recorder, makro ve artifact klasörü kontrolleri
+- Kalıcı çalışma ayarları
 
-```bash
-npm run run -- --help
-```
+Rapor parola, form değeri veya makro içeriği toplamaz.
 
-## Makro örneği
+## Extension güncellemesi
 
-```json
-{
-  "name": "Form Test",
-  "version": "0.1.0",
-  "variables": {
-    "baseUrl": "https://example.com",
-    "searchText": "Spectra"
-  },
-  "settings": {
-    "headless": false,
-    "slowMo": 250,
-    "defaultTimeout": 10000,
-    "screenshotOnError": true
-  },
-  "commands": [
-    {
-      "id": "open-page",
-      "command": "open",
-      "target": "${baseUrl}"
-    },
-    {
-      "id": "type-search",
-      "command": "type",
-      "target": "css=input[name='q']",
-      "value": "${searchText}"
-    },
-    {
-      "id": "click-submit",
-      "command": "click",
-      "target": {
-        "strategy": "role",
-        "role": "button",
-        "name": "Search"
-      },
-      "retry": 1
-    },
-    {
-      "id": "wait-result",
-      "command": "wait",
-      "target": "text=Results",
-      "value": "visible"
-    }
-  ]
-}
-```
-
-## Üretilen dosyalar
+Chrome'da `chrome://extensions` sayfasını açıp Spectra Recorder kartındaki **Yeniden yükle** simgesine basın. Popup başlığında şu görünmelidir:
 
 ```text
-artifacts/
-├── runs/          JSON çalışma raporları
-└── screenshots/   Hata ekran görüntüleri
+Recorder v1.0.0
 ```
 
-Bu klasör Git tarafından takip edilmez.
+İlk kurulumda şu klasörü yükleyin:
 
-## Proje belgeleri
+```text
+apps/recorder-extension
+```
 
-- [Geliştirme adımları](docs/PROJECT_STEPS.md)
-- [Komut referansı](docs/COMMAND_REFERENCE.md)
-- [Windows test rehberi](docs/TEST_GUIDE.md)
-- [Mimari](docs/ARCHITECTURE.md)
-- [Geliştirme ve test akışı](docs/DEVELOPMENT_WORKFLOW.md)
-- [Sürüm geçmişi](CHANGELOG.md)
+## Installer ve portable build
 
-## Mevcut sürüm
+```powershell
+npm run release:win:installer
+npm run release:win:portable
+```
 
-- Ürün: **Spectra**
-- Repository: `spectra-rpa`
-- Sürüm: `0.1.0-runner`
-- Sonraki hedef: `0.2.0-desktop`
+Çıktılar:
+
+```text
+release/installer/Spectra-1.0.0-Setup.exe
+release/portable/Spectra-1.0.0-Portable.exe
+```
+
+## Demo komutları
+
+```powershell
+npm run demo
+npm run workflow:demo
+npm run intelligence:demo
+```
+
+## Dokümantasyon
+
+- `docs/GETTING_STARTED_V1.md`
+- `docs/BETA_TEST_CHECKLIST.md`
+- `docs/COMMAND_REFERENCE.md`
+- `docs/PACKAGING_TEST_GUIDE.md`

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="tr">
+  <head><meta charset="utf-8"><title>Spectra Intelligence Demo</title></head>
+  <body>
+    <main>
+      <h1>Recorder & Locator Intelligence</h1>
+      <button id="current-save-id" name="saveAction">Akıllı kaydet</button>
+      <p id="healing-result"></p>
+      <iframe
+        name="spectraDemoFrame"
+        srcdoc="&lt;button id=&quot;frame-action&quot;&gt;Frame action&lt;/button&gt;&lt;p id=&quot;frame-result&quot;&gt;&lt;/p&gt;&lt;script&gt;document.querySelector('#frame-action').onclick=()=>document.querySelector('#frame-result').textContent='frame-complete';&lt;/script&gt;"
+      ></iframe>
+      <button id="open-popup">Popup aç</button>
+    </main>
+    <script>
+      document.querySelector('#current-save-id').onclick = () => {
+        document.querySelector('#healing-result').textContent = 'healing-complete';
+      };
+      document.querySelector('#open-popup').onclick = () => {
+        const popup = window.open('', '_blank');
+        popup.document.write('<!doctype html><title>Spectra Popup</title><h1 id="popup-ready">popup-complete</h1>');
+        popup.document.close();
+      };
+    </script>
+  </body>
+</html>

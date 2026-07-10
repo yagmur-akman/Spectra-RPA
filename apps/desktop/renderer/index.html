@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="tr" data-theme="graphite">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spectra</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="../assets/spectra-mark.svg" alt="" class="brand-mark" />
+          <div><div class="brand-name">Spectra</div><div class="brand-subtitle">Automation Studio</div></div>
+        </div>
+
+        <nav class="nav-stack" aria-label="Ana navigasyon">
+          <button id="nav-console" class="nav-item active" type="button"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4z"/><path d="M7 9h4M7 13h7M16 9h1"/></svg></span><span>Automation Console</span></button>
+          <button id="nav-library" class="nav-item" type="button"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h5v7H5zM14 4h5v4h-5zM14 12h5v8h-5zM5 15h5v5H5z"/></svg></span><span>Macro Library</span><span class="new-badge">new</span></button>
+          <button id="nav-workflow" class="nav-item" type="button"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6h7M7.4 8.1l3.4 7.2M16.6 8.1l-3.4 7.2"/></svg></span><span>Workflow Designer</span><span class="new-badge">new</span></button>
+          <button id="nav-recorder" class="nav-item" type="button"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="12" cy="12" r="3.2"/><path d="M8 2.8h8"/></svg></span><span>Recorder</span></button>
+          <button id="nav-settings" class="nav-item" type="button"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.4 1a7.5 7.5 0 0 0-2-1.2L14.2 3h-4.1l-.4 2.7a7.5 7.5 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.5A7 7 0 0 0 5.2 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.4-1a7.5 7.5 0 0 0 2 1.2l.4 2.7h4.1l.4-2.7a7.5 7.5 0 0 0 2-1.2l2.4 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg></span><span>Ayarlar &amp; Yedekleme</span><span class="new-badge">new</span></button>
+        </nav>
+
+        <div class="sidebar-section">
+          <div class="section-label">Hızlı erişim</div>
+          <button id="open-runs" class="sidebar-link" type="button"><span>Rapor klasörü</span><span>↗</span></button>
+          <button id="open-screenshots" class="sidebar-link" type="button"><span>Ekran görüntüleri</span><span>↗</span></button>
+          <button id="open-recorder-sidebar" class="sidebar-link" type="button"><span>Extension klasörü</span><span>↗</span></button>
+          <button id="open-macros-sidebar" class="sidebar-link" type="button"><span>Makro kütüphanesi</span><span>↗</span></button>
+        </div>
+
+        <div class="version-card">
+          <span class="version-dot"></span>
+          <div><strong>Stable Beta</strong><span id="app-version">v1.0.0</span></div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <section id="console-page" class="page-view">
+          <header class="topbar">
+            <div><p class="eyebrow">SPECTRA RPA</p><h1>Automation Console</h1><p class="page-description">Makrolarını sade, hızlı ve güvenilir bir otomasyon stüdyosunda yönet.</p></div>
+            <div id="global-status" class="status-pill idle"><span class="status-indicator"></span><span id="global-status-text">Hazır</span></div>
+          </header>
+
+          <section class="control-grid workflow-control-grid">
+            <article class="panel macro-panel">
+              <div class="panel-heading">
+                <div><p class="panel-kicker">MAKRO</p><h2>Çalıştırılacak akış</h2></div>
+                <div class="button-row compact"><button id="load-demo" class="button ghost" type="button">Workflow demo</button><button id="select-macro" class="button secondary" type="button">JSON seç</button></div>
+              </div>
+              <div id="macro-empty" class="macro-empty"><div class="empty-orbit"><span>＋</span></div><h3>Henüz makro seçilmedi</h3><p>Bir Spectra JSON makrosu seç veya workflow demosunu yükle.</p></div>
+              <div id="macro-details" class="macro-details hidden">
+                <div class="macro-title-row"><div class="file-badge">JSON</div><div class="macro-main-copy"><h3 id="macro-name">—</h3><p id="macro-file-name">—</p></div><div class="command-count"><strong id="macro-command-count">0</strong><span>komut</span></div></div>
+                <div class="macro-path" id="macro-path">—</div>
+              </div>
+            </article>
+
+            <article class="panel settings-panel">
+              <div class="panel-heading"><div><p class="panel-kicker">ÇALIŞTIRMA AYARLARI</p><h2>Tarayıcı</h2></div></div>
+              <div class="settings-grid">
+                <label class="field"><span>Tarayıcı kanalı</span><select id="browser-channel"><option value="chrome">Google Chrome</option><option value="msedge">Microsoft Edge</option><option value="chromium">Playwright Chromium</option></select></label>
+                <label class="field"><span>Slow motion</span><div class="input-with-unit"><input id="slow-mo" type="number" min="0" max="10000" step="50" value="180" /><span>ms</span></div></label>
+                <label class="field"><span>Varsayılan timeout</span><div class="input-with-unit"><input id="timeout" type="number" min="100" max="120000" step="500" value="10000" /><span>ms</span></div></label>
+                <label class="toggle-row"><span><strong>Headless mod</strong><small>Tarayıcıyı görünmeden çalıştırır.</small></span><input id="headless" type="checkbox" /><span class="toggle-control" aria-hidden="true"></span></label>
+                <label class="toggle-row"><span><strong>Debugger aktif</strong><small>Pause, step ve breakpoint kontrolünü açar.</small></span><input id="debug-enabled" type="checkbox" checked /><span class="toggle-control" aria-hidden="true"></span></label>
+                <label class="toggle-row"><span><strong>Başlangıçta duraklat</strong><small>İlk komuttan önce debugger'ı bekletir.</small></span><input id="pause-on-start" type="checkbox" /><span class="toggle-control" aria-hidden="true"></span></label>
+              </div>
+            </article>
+
+            <article class="panel variables-panel">
+              <div class="panel-heading"><div><p class="panel-kicker">RUN VARIABLES</p><h2>Değişken override</h2></div><span id="variable-count" class="mini-count">0</span></div>
+              <div id="run-variables" class="run-variables"><p class="variables-empty">Makro değişkenleri burada görünecek.</p></div>
+            </article>
+          </section>
+
+          <section class="action-strip debug-action-strip">
+            <div class="action-copy"><span class="pulse-ring"></span><div><strong id="action-title">Studio hazır</strong><span id="action-subtitle">Bir makro seç ve akışı modern Spectra stüdyosunda yönet.</span></div></div>
+            <div class="button-row debug-controls"><button id="pause-run" class="button ghost" type="button" disabled><span class="button-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12"/></svg></span>Duraklat</button><button id="resume-run" class="button ghost" type="button" disabled><span class="button-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 18 12 8 18.5z"/></svg></span>Devam</button><button id="step-run" class="button secondary" type="button" disabled><span class="button-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5 13.5 12 5 17.5zM17 6v12"/></svg></span>Adım</button><button id="capture-run" class="button ghost" type="button" disabled><span class="button-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h3l1.5-2h5L16 8h3a2 2 0 0 1 2 2v8H3v-8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="3.2"/></svg></span>Görüntü</button><button id="stop-run" class="button danger" type="button" disabled><span class="button-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg></span>Durdur</button><button id="start-run" class="button primary" type="button" disabled><span class="button-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 18 12 8 18.5z"/></svg></span>Makroyu çalıştır</button></div>
+          </section>
+
+          <section class="debug-grid">
+            <article class="panel debug-status-panel"><div class="panel-heading"><div><p class="panel-kicker">EXECUTION CONTROL</p><h2>Debugger</h2></div><span id="debug-state-badge" class="debug-state-badge idle">Hazır</span></div><div class="debug-current"><span>Aktif komut</span><strong id="debug-current-command">—</strong><small id="debug-current-detail">Çalıştırma başladığında aktif komut burada görünür.</small></div><div class="debug-selection-row"><span id="breakpoint-count">0 breakpoint</span><button id="clear-breakpoints" class="icon-button" type="button">Temizle</button><button id="start-from-selected" class="button ghost compact-button" type="button" disabled>Seçilenden başlat</button></div></article>
+            <article class="panel debug-variables-panel"><div class="panel-heading"><div><p class="panel-kicker">LIVE WATCH</p><h2>Canlı değişkenler</h2></div><span id="debug-variable-count" class="mini-count">0</span></div><div id="debug-variables" class="debug-variables"><p class="variables-empty">Değişkenler çalışırken burada güncellenecek.</p></div></article>
+            <article id="debug-failure-panel" class="panel debug-failure-panel hidden"><div class="panel-heading"><div><p class="panel-kicker">COMMAND FAILURE</p><h2>Komut başarısız</h2></div><span id="debug-failure-attempts" class="mini-count">0</span></div><p id="debug-failure-message" class="debug-failure-message">—</p><div class="button-row failure-actions"><button id="debug-retry" class="button secondary" type="button">Yeniden dene</button><button id="debug-continue" class="button ghost" type="button">Devam et</button><button id="debug-stop" class="button danger" type="button">Durdur</button></div></article>
+          </section>
+
+          <section class="bottom-grid">
+            <article class="panel commands-panel">
+              <div class="panel-heading"><div><p class="panel-kicker">AKIŞ ÖNİZLEMESİ</p><h2>Komutlar</h2></div><button id="open-in-designer" class="icon-button" type="button">Designer'da aç</button></div>
+              <div class="table-wrap"><table class="commands-table"><thead><tr><th>BP</th><th>#</th><th>Komut</th><th>Target / Condition</th><th>Value</th></tr></thead><tbody id="commands-body"><tr class="table-empty-row"><td colspan="5">Makro seçildiğinde komutlar burada görünecek.</td></tr></tbody></table></div>
+            </article>
+            <article class="panel logs-panel">
+              <div class="panel-heading log-heading"><div><p class="panel-kicker">CANLI ÇIKTI</p><h2>Runner logları</h2></div><button id="clear-logs" class="icon-button" type="button">Temizle</button></div>
+              <div id="logs" class="logs" aria-live="polite"><div class="log-placeholder">Runner başlatıldığında loglar burada akacak.</div></div>
+              <div id="result-footer" class="result-footer hidden"><div><span>Sonuç</span><strong id="result-status">—</strong></div><div><span>Süre</span><strong id="result-duration">—</strong></div><div class="report-location"><span>Rapor</span><strong id="result-report">—</strong></div></div>
+            </article>
+          </section>
+          <section class="debug-history-grid">
+            <article class="panel screenshot-panel"><div class="panel-heading"><div><p class="panel-kicker">SCREENSHOT TIMELINE</p><h2>Debugger görüntüleri</h2></div><button id="clear-screenshots" class="icon-button" type="button">Temizle</button></div><div id="screenshot-timeline" class="timeline-list"><div class="timeline-empty">Henüz ekran görüntüsü alınmadı.</div></div></article>
+            <article class="panel history-panel"><div class="panel-heading"><div><p class="panel-kicker">RUN HISTORY</p><h2>Son çalıştırmalar</h2></div><button id="refresh-history" class="icon-button" type="button">Yenile</button></div><div id="run-history" class="history-list"><div class="timeline-empty">Çalıştırma geçmişi yükleniyor.</div></div></article>
+          </section>
+        </section>
+
+        <section id="library-page" class="page-view hidden">
+          <header class="topbar">
+            <div><p class="eyebrow">LOCAL MACRO LIBRARY</p><h1>Makro Kütüphanesi</h1><p class="page-description">Recorder aktarımlarını ve yerel JSON akışlarını tek merkezden yönet.</p></div>
+            <div class="button-row"><button id="open-macros-folder" class="button ghost" type="button">Klasörü aç</button><button id="refresh-library" class="button secondary" type="button">Yenile</button></div>
+          </header>
+
+          <section class="library-summary-grid">
+            <article class="panel bridge-status-card"><div class="bridge-status-head"><span id="desktop-bridge-dot" class="bridge-live-dot offline"></span><div><p class="panel-kicker">DESKTOP BRIDGE</p><h2 id="desktop-bridge-title">Başlatılıyor</h2></div></div><p id="desktop-bridge-detail">Extension bağlantı noktası hazırlanıyor.</p></article>
+            <article class="panel library-stat"><span>Makro</span><strong id="library-count">0</strong><small>yerel JSON</small></article>
+            <article class="panel library-stat"><span>Recorder</span><strong id="session-count">0</strong><small>son aktarım</small></article>
+          </section>
+
+          <section class="library-layout">
+            <article class="panel library-panel">
+              <div class="panel-heading library-heading"><div><p class="panel-kicker">AUTO REFRESH</p><h2>Makrolar</h2></div><label class="library-search"><span>⌕</span><input id="library-search" type="search" placeholder="Makro ara…" /></label></div>
+              <div id="library-grid" class="library-grid"><div class="library-empty">Kütüphane taranıyor…</div></div>
+            </article>
+            <article class="panel sessions-panel">
+              <div class="panel-heading"><div><p class="panel-kicker">RECENT IMPORTS</p><h2>Recorder oturumları</h2></div></div>
+              <div id="session-list" class="session-list"><div class="library-empty">Henüz Recorder aktarımı yok.</div></div>
+            </article>
+          </section>
+        </section>
+
+        <section id="workflow-page" class="page-view hidden">
+          <header class="topbar">
+            <div><p class="eyebrow">WORKFLOW ENGINE</p><h1>Workflow Designer</h1><p class="page-description">Komutları bloklar halinde düzenle, koşulları tanımla ve geçerli JSON olarak kaydet.</p></div>
+            <div class="button-row"><button id="designer-save-as" class="button ghost" type="button">Farklı kaydet</button><button id="designer-save" class="button primary" type="button">Kaydet</button></div>
+          </header>
+
+          <section class="designer-toolbar panel">
+            <div><strong id="designer-macro-name">Makro yüklenmedi</strong><span id="designer-file-path">Automation Console'dan bir makro seç.</span></div>
+            <div class="button-row compact"><button id="designer-add" class="button secondary" type="button">＋ Komut ekle</button><button id="designer-up" class="button ghost" type="button">↑</button><button id="designer-down" class="button ghost" type="button">↓</button><button id="designer-delete" class="button danger" type="button">Sil</button></div>
+          </section>
+
+          <section class="designer-grid">
+            <article class="panel flow-canvas-panel">
+              <div class="panel-heading"><div><p class="panel-kicker">VISUAL FLOW</p><h2>Akış blokları</h2></div><span id="designer-command-count" class="mini-count">0</span></div>
+              <div id="flow-canvas" class="flow-canvas"><div class="designer-empty">Bir makro yüklediğinde komut kartları burada görünecek.</div></div>
+            </article>
+
+            <article class="panel inspector-panel">
+              <div class="panel-heading"><div><p class="panel-kicker">INSPECTOR</p><h2>Seçili komut</h2></div></div>
+              <div id="inspector-empty" class="inspector-empty">Düzenlemek için soldan bir komut seç.</div>
+              <form id="command-inspector" class="inspector-form hidden">
+                <div class="two-fields"><label class="field"><span>Komut ID</span><input id="edit-id" /></label><label class="field"><span>Komut</span><select id="edit-command"></select></label></div>
+                <label class="field"><span>Target (metin veya locator JSON)</span><textarea id="edit-target" rows="3"></textarea></label>
+                <div class="two-fields"><label class="field"><span>Value</span><input id="edit-value" /></label><label class="field"><span>Variable</span><input id="edit-variable" /></label></div>
+                <div class="condition-editor"><span class="field-title">Koşul</span><div class="condition-row"><input id="edit-condition-left" placeholder="${variable}" /><select id="edit-condition-operator"></select><input id="edit-condition-right" placeholder="karşılaştırma" /></div></div>
+                <div class="two-fields"><label class="field"><span>Max iterations</span><input id="edit-max-iterations" type="number" min="1" /></label><label class="field"><span>Hata politikası</span><select id="edit-on-error"><option value="">Varsayılan: durdur</option><option value="stop">Durdur</option><option value="continue">Devam et</option></select></label></div>
+                <label class="field"><span>Açıklama</span><input id="edit-description" /></label>
+                <button id="apply-command" class="button primary full-button" type="submit">Komutu uygula</button>
+              </form>
+              <div class="designer-variables">
+                <div class="field-title-row"><span class="field-title">Makro değişkenleri</span><button id="format-variables" class="icon-button" type="button">Formatla</button></div>
+                <textarea id="designer-variables-json" rows="7" spellcheck="false">{}</textarea>
+              </div>
+            </article>
+          </section>
+        </section>
+
+        <section id="recorder-page" class="page-view hidden">
+          <header class="topbar recorder-topbar">
+            <div><p class="eyebrow">BROWSER RECORDER</p><h1>Tarayıcı hareketlerini kaydet</h1><p class="page-description">Chrome extension ile gerçek işlemlerden çalıştırılabilir Spectra makroları oluştur.</p></div>
+            <div id="recorder-bridge-pill" class="status-pill idle"><span class="status-indicator"></span><span id="recorder-bridge-text">Bridge kontrol ediliyor</span></div>
+          </header>
+          <section class="recorder-hero panel">
+            <div class="recorder-visual" aria-hidden="true"><div class="browser-frame"><div class="browser-bar"><i></i><i></i><i></i><span>https://example.com</span></div><div class="browser-content"><div class="recording-chip"><b></b>SPECTRA REC</div><div class="fake-field"></div><div class="fake-button"></div><div class="cursor-mark">↖</div></div></div></div>
+            <div class="recorder-copy"><p class="panel-kicker">CHROME EXTENSION</p><h2>Recorder → Desktop tek tık aktarım</h2><p>Tıklama, yazma, seçim ve adres değişikliklerini kaydet. Extension içindeki <strong>Desktop'a gönder</strong> butonu makroyu otomatik olarak yerel kütüphaneye ekler.</p><div class="recorder-path-row"><code id="recorder-path">apps/recorder-extension</code><button id="copy-recorder-path" class="icon-button path-copy" type="button">Kopyala</button></div><div class="button-row recorder-buttons"><button id="open-recorder-folder" class="button primary" type="button">Extension klasörünü aç</button><button id="open-chrome-extensions" class="button ghost" type="button">Kurulum adımları</button></div></div>
+          </section>
+          <section class="recorder-grid">
+            <article class="panel install-panel"><div class="panel-heading"><div><p class="panel-kicker">KURULUM</p><h2>Chrome'a yükle</h2></div></div><ol class="install-steps"><li><span>1</span><div><strong>Extensions ekranını aç</strong><p>Chrome'da <code>chrome://extensions</code> adresine git.</p></div></li><li><span>2</span><div><strong>Geliştirici modunu aç</strong><p>Sağ üstteki Developer mode anahtarını etkinleştir.</p></div></li><li><span>3</span><div><strong>Paketlenmemiş öğe yükle</strong><p><code>apps/recorder-extension</code> klasörünü seç.</p></div></li></ol></article>
+            <article class="panel"><div class="panel-heading"><div><p class="panel-kicker">YENİ AKIŞ</p><h2>Recorder → Workflow</h2></div></div><div class="capability-list"><div><span class="cap-icon">●</span><strong>Kaydet</strong><p>Tarayıcı hareketlerini yakala.</p></div><div><span class="cap-icon">⇄</span><strong>Desktop'a gönder</strong><p>Local bridge ile anında aktar.</p></div><div><span class="cap-icon">◇</span><strong>Designer</strong><p>if, while ve times blokları ekle.</p></div><div><span class="cap-icon">▶</span><strong>Çalıştır</strong><p>Canlı loglarla doğrula.</p></div></div></article>
+          </section>
+        </section>
+
+        <section id="settings-page" class="page-view hidden">
+          <header class="topbar">
+            <div><p class="eyebrow">PRODUCTION CONTROL</p><h1>Ayarlar &amp; Yedekleme</h1><p class="page-description">Çalıştırma varsayılanlarını, veri saklama politikasını ve Spectra yedeklerini yönet.</p></div>
+            <div id="release-mode-pill" class="status-pill idle"><span class="status-indicator"></span><span id="release-mode-text">Ortam kontrol ediliyor</span></div>
+          </header>
+
+          <section class="production-grid">
+            <article class="panel production-settings-panel">
+              <div class="panel-heading"><div><p class="panel-kicker">DEFAULT RUN PROFILE</p><h2>Kalıcı çalıştırma ayarları</h2></div></div>
+              <div class="settings-form-grid">
+                <label class="field"><span>Varsayılan tarayıcı</span><select id="settings-browser"><option value="chrome">Google Chrome</option><option value="msedge">Microsoft Edge</option><option value="chromium">Playwright Chromium</option></select></label><label class="field"><span>Arayüz teması</span><select id="settings-theme"><option value="graphite">Graphite Studio</option><option value="warm">Warm Studio</option></select></label>
+                <label class="field"><span>Slow motion</span><div class="input-with-unit"><input id="settings-slow-mo" type="number" min="0" max="10000" step="50" /><span>ms</span></div></label>
+                <label class="field"><span>Varsayılan timeout</span><div class="input-with-unit"><input id="settings-timeout" type="number" min="100" max="120000" step="500" /><span>ms</span></div></label>
+                <label class="toggle-row"><span><strong>Headless varsayılanı</strong><small>Yeni çalıştırmalarda tarayıcıyı görünmeden açar.</small></span><input id="settings-headless" type="checkbox" /><span class="toggle-control" aria-hidden="true"></span></label>
+                <label class="toggle-row"><span><strong>Debugger varsayılanı</strong><small>Yeni oturumlarda execution control aktif olur.</small></span><input id="settings-debug" type="checkbox" /><span class="toggle-control" aria-hidden="true"></span></label>
+              </div>
+              <div class="settings-footer"><button id="save-settings" class="button primary" type="button">Ayarları kaydet</button></div>
+            </article>
+
+            <article class="panel retention-panel">
+              <div class="panel-heading"><div><p class="panel-kicker">RETENTION POLICY</p><h2>Log ve görüntü temizliği</h2></div></div>
+              <div class="settings-form-grid retention-fields">
+                <label class="toggle-row"><span><strong>Otomatik temizlik</strong><small>Uygulama açılışında eski çıktıların temizlenmesini sağlar.</small></span><input id="settings-auto-cleanup" type="checkbox" /><span class="toggle-control" aria-hidden="true"></span></label>
+                <label class="field"><span>Saklama süresi</span><div class="input-with-unit"><input id="settings-retention-days" type="number" min="1" max="3650" /><span>gün</span></div></label>
+                <label class="field"><span>Maksimum rapor</span><input id="settings-max-reports" type="number" min="10" max="5000" /></label>
+                <label class="field"><span>Maksimum screenshot</span><input id="settings-max-screenshots" type="number" min="10" max="10000" /></label>
+              </div>
+              <div class="settings-footer cleanup-footer"><button id="cleanup-now" class="button secondary" type="button">Şimdi temizle</button><span id="cleanup-result">Temizlik henüz çalıştırılmadı.</span></div>
+            </article>
+          </section>
+
+          <section class="production-grid secondary-production-grid">
+            <article class="panel backup-panel">
+              <div class="panel-heading"><div><p class="panel-kicker">PORTABLE BACKUP</p><h2>Makro ve ayar yedeği</h2></div></div>
+              <div class="backup-content"><p>Makro kütüphanesini, Recorder geçmişini ve kalıcı ayarları tek bir <code>.spectra-backup</code> dosyasında sakla.</p><div class="button-row"><button id="create-backup" class="button primary" type="button">Yedek oluştur</button><button id="restore-backup" class="button ghost" type="button">Yedeği geri yükle</button></div><span id="backup-result" class="production-note">Henüz yedek işlemi yapılmadı.</span></div>
+            </article>
+
+            <article class="panel release-panel">
+              <div class="panel-heading"><div><p class="panel-kicker">RELEASE ENVIRONMENT</p><h2>Uygulama bilgisi</h2></div></div>
+              <div class="release-info-list"><div><span>Sürüm</span><strong id="release-version">—</strong></div><div><span>Çalışma modu</span><strong id="release-packaged">—</strong></div><div><span>Platform</span><strong id="release-platform">—</strong></div><div><span>Veri klasörü</span><code id="release-data-root">—</code></div><div><span>Extension klasörü</span><code id="release-recorder-root">—</code></div></div>
+              <div class="settings-footer"><button id="open-data-folder" class="button secondary" type="button">Veri klasörünü aç</button><button id="open-release-recorder" class="button ghost" type="button">Extension klasörünü aç</button></div>
+            </article>
+
+            <article class="panel diagnostics-panel">
+              <div class="panel-heading"><div><p class="panel-kicker">SYSTEM HEALTH</p><h2>Tanılama ve destek</h2></div><span id="diagnostics-badge" class="debug-state-badge idle">Hazır</span></div>
+              <div class="diagnostics-content"><p>Bridge, veri klasörleri, Recorder ve son çalışma bilgilerini tek bir JSON raporunda topla.</p><div id="diagnostics-summary" class="diagnostics-summary"><span>Henüz kontrol çalıştırılmadı.</span></div></div>
+              <div class="settings-footer"><button id="export-diagnostics" class="button primary" type="button">Tanılama raporu oluştur</button></div>
+            </article>
+          </section>
+        </section>
+      </main>
+    </div>
+    <div id="onboarding" class="onboarding hidden" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
+      <div class="onboarding-card">
+        <div class="onboarding-mark"><img src="../assets/spectra-mark.svg" alt="" /></div>
+        <p class="eyebrow">SPECTRA 1.0</p>
+        <h2 id="onboarding-title">Otomasyon stüdyon hazır</h2>
+        <p class="onboarding-copy">İlk akışını üç şekilde başlatabilirsin. Mevcut özelliklerin tamamı yerel bilgisayarında çalışır.</p>
+        <div class="onboarding-options">
+          <button id="onboarding-demo" class="onboarding-option" type="button"><strong>Demo ile başla</strong><span>Workflow ve debugger akışını hemen dene.</span></button>
+          <button id="onboarding-recorder" class="onboarding-option" type="button"><strong>Recorder kurulumu</strong><span>Chrome hareketlerinden makro oluştur.</span></button>
+          <button id="onboarding-library" class="onboarding-option" type="button"><strong>Kütüphaneyi aç</strong><span>Kayıtlı ve örnek makroları incele.</span></button>
+        </div>
+        <div class="onboarding-footer"><button id="onboarding-skip" class="button ghost" type="button">Şimdilik geç</button><span>Bu ekran yalnızca ilk açılışta gösterilir.</span></div>
+      </div>
+    </div>
+    <div id="toast" class="toast hidden" role="status"></div>
+    <script src="renderer.js"></script>
+  </body>
+</html>

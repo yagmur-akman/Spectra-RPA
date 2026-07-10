@@ -1,0 +1,108 @@
+{
+  "name": "Yeni Spectra Makrosu",
+  "version": "1.0",
+  "createdAt": "2026-07-10T21:04:50.135Z",
+  "source": "Spectra Recorder v0.5.0",
+  "variables": {},
+  "settings": {
+    "headless": false,
+    "slowMo": 200,
+    "defaultTimeout": 10000,
+    "screenshotOnError": true,
+    "closeBrowser": true,
+    "browserChannel": "chrome"
+  },
+  "commands": [
+    {
+      "id": "001-open",
+      "command": "open",
+      "target": "https://www.youtube.com/",
+      "value": "",
+      "description": "Kayıt başlangıç sayfası"
+    },
+    {
+      "id": "002-click",
+      "command": "click",
+      "target": {
+        "fallbacks": [
+          {
+            "exact": true,
+            "name": "Motive - Akila (Dozaj Albüm) 2 dakika 45 saniye",
+            "role": "link",
+            "strategy": "role"
+          },
+          {
+            "exact": true,
+            "strategy": "text",
+            "value": "Motive - Akila (Dozaj Albüm) 2 dakika 45 saniye"
+          },
+          {
+            "strategy": "xpath",
+            "value": "//*[@id='media-container-link']"
+          }
+        ],
+        "strategy": "css",
+        "value": "#media-container-link"
+      },
+      "value": "",
+      "retry": 1,
+      "description": "a: \"Motive - Akila (Dozaj Albüm) 2 dakika 45 saniye\""
+    },
+    {
+      "id": "003-click",
+      "command": "click",
+      "target": {
+        "exact": true,
+        "fallbacks": [
+          {
+            "exact": true,
+            "strategy": "text",
+            "value": "YouTube Ana Sayfası"
+          },
+          {
+            "strategy": "css",
+            "value": "a#logo"
+          },
+          {
+            "strategy": "xpath",
+            "value": "//*[@id='logo']"
+          }
+        ],
+        "name": "YouTube Ana Sayfası",
+        "role": "link",
+        "strategy": "role"
+      },
+      "value": "",
+      "retry": 1,
+      "description": "a: \"YouTube Ana Sayfası\""
+    },
+    {
+      "id": "004-click",
+      "command": "click",
+      "target": {
+        "fallbacks": [
+          {
+            "exact": true,
+            "name": "çocuk suçlu değil... 22 dakika",
+            "role": "link",
+            "strategy": "role"
+          },
+          {
+            "exact": true,
+            "strategy": "text",
+            "value": "çocuk suçlu değil... 22 dakika"
+          },
+          {
+            "strategy": "xpath",
+            "value": "//*[@id='media-container-link']"
+          }
+        ],
+        "strategy": "css",
+        "value": "#media-container-link"
+      },
+      "value": "",
+      "retry": 1,
+      "description": "a: \"çocuk suçlu değil... 22 dakika\""
+    }
+  ]
+}

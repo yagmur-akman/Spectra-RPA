@@ -1,0 +1,103 @@
+{
+  "name": "Spectra Intelligence Demo",
+  "version": "1.0.0",
+  "variables": {
+    "demoHtml": ""
+  },
+  "settings": {
+    "headless": false,
+    "slowMo": 180,
+    "defaultTimeout": 3000,
+    "screenshotOnError": true,
+    "closeBrowser": true,
+    "browserChannel": "chrome"
+  },
+  "commands": [
+    {
+      "id": "open-intelligence-demo",
+      "command": "open",
+      "target": "about:blank",
+      "value": "${demoHtml}"
+    },
+    {
+      "id": "self-healing-click",
+      "command": "click",
+      "target": {
+        "strategy": "css",
+        "value": "#old-save-id",
+        "confidence": 35,
+        "fingerprint": {
+          "tag": "button",
+          "role": "button",
+          "text": "Akıllı kaydet",
+          "attributes": {
+            "name": "saveAction"
+          }
+        }
+      }
+    },
+    {
+      "id": "wait-healing",
+      "command": "wait",
+      "target": {
+        "strategy": "text",
+        "value": "healing-complete",
+        "exact": true
+      },
+      "value": "visible"
+    },
+    {
+      "id": "iframe-click",
+      "command": "click",
+      "frame": {
+        "name": "spectraDemoFrame"
+      },
+      "target": {
+        "strategy": "css",
+        "value": "#frame-action"
+      }
+    },
+    {
+      "id": "iframe-wait",
+      "command": "wait",
+      "frame": {
+        "name": "spectraDemoFrame"
+      },
+      "target": {
+        "strategy": "text",
+        "value": "frame-complete",
+        "exact": true
+      },
+      "value": "visible"
+    },
+    {
+      "id": "launch-popup",
+      "command": "click",
+      "target": {
+        "strategy": "css",
+        "value": "#open-popup"
+      }
+    },
+    {
+      "id": "switch-popup",
+      "command": "switchPage",
+      "target": "last",
+      "value": "auto"
+    },
+    {
+      "id": "wait-popup",
+      "command": "wait",
+      "target": {
+        "strategy": "text",
+        "value": "popup-complete",
+        "exact": true
+      },
+      "value": "visible"
+    },
+    {
+      "id": "pause-before-close",
+      "command": "wait",
+      "value": "1800"
+    }
+  ]
+}

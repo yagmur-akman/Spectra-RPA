@@ -10,7 +10,7 @@ Her tamamlanan aşama ayrı bir sürüm numarası alır.
 
 - `spectra-v0.1.0-runner.zip`
 - `spectra-v0.2.0-desktop.zip`
-- `spectra-v0.3.0-editor.zip`
+- `spectra-v0.4.0-workflow-engine.zip`
 
 ## 2. ZIP İçeriği
 
