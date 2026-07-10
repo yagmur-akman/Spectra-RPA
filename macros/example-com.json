@@ -1,0 +1,27 @@
+{
+  "name": "Example Domain Smoke Test",
+  "version": "0.1.0",
+  "settings": {
+    "headless": false,
+    "slowMo": 150,
+    "defaultTimeout": 10000,
+    "screenshotOnError": true
+  },
+  "commands": [
+    {
+      "id": "open-example",
+      "command": "open",
+      "target": "https://example.com"
+    },
+    {
+      "id": "wait-heading",
+      "command": "wait",
+      "target": {
+        "strategy": "role",
+        "role": "heading",
+        "name": "Example Domain"
+      },
+      "value": "visible"
+    }
+  ]
+}

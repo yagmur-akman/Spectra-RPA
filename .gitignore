@@ -1,14 +1,8 @@
 node_modules/
 dist/
-build/
-release/
-coverage/
-playwright-report/
-test-results/
+artifacts/
+.spectra-temp/
 .env
-.env.*
 *.log
-*.sqlite
-*.sqlite3
 .DS_Store
 Thumbs.db

@@ -1,0 +1,57 @@
+{
+  "name": "Spectra Local Demo",
+  "version": "0.1.0",
+  "variables": {
+    "automationName": "Spectra",
+    "demoHtml": "<h1>Demo yükleniyor...</h1>"
+  },
+  "settings": {
+    "headless": false,
+    "slowMo": 300,
+    "defaultTimeout": 10000,
+    "screenshotOnError": true,
+    "closeBrowser": true,
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    }
+  },
+  "commands": [
+    {
+      "id": "open-demo",
+      "command": "open",
+      "target": "about:blank",
+      "value": "${demoHtml}"
+    },
+    {
+      "id": "type-name",
+      "command": "type",
+      "target": {
+        "strategy": "testId",
+        "value": "automation-name"
+      },
+      "value": "${automationName}"
+    },
+    {
+      "id": "click-complete",
+      "command": "click",
+      "target": {
+        "strategy": "role",
+        "role": "button",
+        "name": "Makroyu tamamla"
+      },
+      "retry": 1
+    },
+    {
+      "id": "wait-result",
+      "command": "wait",
+      "target": "text=Automation complete: Spectra",
+      "value": "visible"
+    },
+    {
+      "id": "pause-before-close",
+      "command": "wait",
+      "value": "1500"
+    }
+  ]
+}

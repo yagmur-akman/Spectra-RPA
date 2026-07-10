@@ -1,6 +1,50 @@
 # Spectra Mimari Taslağı
 
-## Genel Yapı
+## v0.1.0 çalışan yapı
+
+```text
+JSON Macro File
+      |
+      v
+CLI Runner
+      |
+      +-- Macro Schema Validation
+      +-- Variable Interpolation
+      +-- Command Loop
+      +-- Retry / Timeout / Error Policy
+      |
+      v
+Command Handlers
+      |
+      +-- open
+      +-- click
+      +-- type
+      +-- wait
+      |
+      v
+Locator Resolver
+      |
+      +-- CSS
+      +-- XPath
+      +-- Text
+      +-- ARIA Role
+      +-- Test ID
+      +-- Label
+      +-- Placeholder
+      |
+      v
+Playwright Browser Driver
+      |
+      +-- Chrome
+      +-- Edge
+      +-- Chromium
+
+Artifacts
+      +-- JSON Run Reports
+      +-- Failure Screenshots
+```
+
+## Hedef genel yapı
 
 ```text
 Electron Desktop Application
@@ -26,44 +70,45 @@ Chrome Recorder Extension
         +-- Desktop Communication Layer
 ```
 
-## Ana Paketler
+## Ana paketler
+
+### `apps/runner`
+
+v0.1.0 ile eklenen komut satırı uygulaması. JSON dosyasını alır ve otomasyon motorunu çalıştırır.
 
 ### `apps/desktop`
 
-Electron ana süreç ve React kullanıcı arayüzü.
+v0.2.0 aşamasında geliştirilecek Electron ana süreç ve React kullanıcı arayüzü.
 
 ### `apps/recorder-extension`
 
-Tarayıcı hareketlerini kaydeden Chrome eklentisi.
+Tarayıcı hareketlerini kaydedecek Chrome eklentisi.
 
 ### `packages/automation-engine`
 
-Makro komutlarını sırayla çalıştıran çekirdek motor.
+Makro komutlarını sırayla çalıştırır; tarayıcı yaşam döngüsü, retry, rapor ve ekran görüntüsü süreçlerini yönetir.
 
 ### `packages/command-handlers`
 
-Her komut türünün uygulamasını içerir.
-
-### `packages/locator-generator`
-
-Element locator üretimi ve fallback algoritmaları.
+Her komut türünün Playwright uygulamasını ve locator çözümleyicisini içerir.
 
 ### `packages/macro-schema`
 
-Makro JSON şeması ve doğrulama kuralları.
+Makro TypeScript tiplerini ve çalışma zamanı doğrulama kurallarını içerir.
 
 ### `packages/variable-engine`
 
-Değişken çözümleme, koşullar ve döngüler.
+Gelişmiş değişken, koşul ve döngü motoru v0.5.0 aşamasında bu pakete taşınacaktır. v0.1.0 basit interpolation desteğini `shared` paketinde sağlar.
 
 ### `packages/shared`
 
-Uygulamalar arasında kullanılan ortak tipler ve yardımcı fonksiyonlar.
+Logger, dosya adı güvenliği, artifact dizini ve interpolation yardımcılarını içerir.
 
-## Güvenlik İlkeleri
+## Güvenlik ilkeleri
 
 - Şifreler düz metin olarak makro dosyasına yazılmamalıdır.
-- Electron renderer doğrudan Node.js yetkilerine sahip olmamalıdır.
-- IPC mesajları doğrulanmalıdır.
-- Harici makro dosyaları şema doğrulamasından geçirilmelidir.
-- JavaScript çalıştırma komutları varsayılan olarak kısıtlanmalıdır.
+- Hassas değerler `${ENV:VARIABLE_NAME}` formatıyla ortam değişkenlerinden alınmalıdır.
+- Harici makro dosyaları çalıştırılmadan önce doğrulanır.
+- JavaScript çalıştırma komutu bu sürümde bulunmaz.
+- Electron renderer ileride doğrudan Node.js yetkilerine sahip olmayacaktır.
+- IPC mesajları ileride şema doğrulamasından geçirilecektir.

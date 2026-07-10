@@ -1,10 +1,25 @@
 {
   "name": "spectra-rpa",
-  "version": "0.0.1",
+  "version": "0.1.1",
   "private": true,
-  "description": "Spectra web ve masaüstü otomasyon uygulaması",
+  "type": "module",
+  "description": "Spectra JSON tabanlı web otomasyon çalıştırıcısı",
   "scripts": {
-    "test": "echo \"Bu planlama sürümünde çalıştırılabilir test bulunmuyor.\""
+    "build": "tsc --project tsconfig.json",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "run": "tsx apps/runner/src/cli.ts",
+    "start": "node dist/apps/runner/src/cli.js",
+    "demo": "tsx scripts/demo.ts",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "install:browser": "playwright install chromium"
+  },
+  "dependencies": {
+    "playwright": "^1.53.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
   },
   "engines": {
     "node": ">=20"

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spectra Runner Demo</title>
+    <style>
+      :root {
+        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #172033;
+        background: #eef2ff;
+      }
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+      }
+      main {
+        width: min(520px, calc(100vw - 48px));
+        padding: 36px;
+        border-radius: 24px;
+        background: white;
+        box-shadow: 0 24px 70px rgba(42, 55, 120, 0.18);
+      }
+      h1 { margin-top: 0; }
+      label { display: block; margin-bottom: 8px; font-weight: 650; }
+      input {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 13px 14px;
+        border: 1px solid #bcc5e5;
+        border-radius: 12px;
+        font-size: 16px;
+      }
+      button {
+        width: 100%;
+        margin-top: 16px;
+        padding: 13px 16px;
+        border: 0;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 700;
+        color: white;
+        background: #5946d2;
+        cursor: pointer;
+      }
+      #result {
+        margin: 20px 0 0;
+        padding: 14px;
+        border-radius: 12px;
+        background: #e9f9ef;
+        font-weight: 650;
+      }
+      [hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Spectra Runner Demo</h1>
+      <p>Bu sayfa v0.1.0 komutlarını internet bağlantısı olmadan test eder.</p>
+      <label for="name">Otomasyon adı</label>
+      <input id="name" data-testid="automation-name" placeholder="Bir ad yazın" />
+      <button type="button" data-testid="run-button">Makroyu tamamla</button>
+      <p id="result" data-testid="result" hidden></p>
+    </main>
+    <script>
+      const input = document.querySelector("#name");
+      const button = document.querySelector("[data-testid='run-button']");
+      const result = document.querySelector("[data-testid='result']");
+
+      button.addEventListener("click", () => {
+        result.textContent = `Automation complete: ${input.value}`;
+        result.hidden = false;
+      });
+    </script>
+  </body>
+</html>

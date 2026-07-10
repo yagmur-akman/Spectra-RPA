@@ -28,7 +28,7 @@ Bu aşamada çalıştırılabilir uygulama bulunmaz. Dosya ve klasör yapısı k
 
 ---
 
-## Aşama 1 — JSON Makro Çalıştırıcı
+## Aşama 1 — JSON Makro Çalıştırıcı ✅ TAMAMLANDI
 
 ### Amaç
 
@@ -65,6 +65,10 @@ Elle oluşturulan bir JSON makroyu Playwright ile çalıştırabilen ilk otomasy
 ### Sürüm
 
 `v0.1.0-runner`
+
+### Tamamlanma Notu
+
+İlk çalışan Runner, yerel demo, otomatik testler, hata ekran görüntüsü ve JSON raporlama ile teslim edildi.
 
 ---
 
